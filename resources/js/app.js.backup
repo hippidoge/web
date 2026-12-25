@@ -1,0 +1,66 @@
+import * as bootstrap from 'bootstrap'
+import '@fortawesome/fontawesome-free/css/all.min.css'
+
+const speciesData = [
+  { id: 0, title: 'Сухопутные черепахи', latin: 'Testudinidae', info: 'Массивный куполообразный панцирь...', details: 'Сухопутные черепахи распространены на всех континентах, кроме Антарктиды.' },
+  { id: 1, title: 'Морские черепахи', latin: 'Cheloniidae', info: 'Ласты вместо лап, обтекаемый панцирь...', details: 'Морские черепахи проводят всю жизнь в океане, на сушу выходят только для откладывания яиц.' },
+  { id: 2, title: 'Кожистые черепахи', latin: 'Dermochelyidae', info: 'Панцирь покрыт кожей...', details: 'Кожистая черепаха — единственный вид в семействе. Масса может достигать 600 кг.' },
+  { id: 3, title: 'Американские пресноводные', latin: 'Emydidae', info: 'Обитают в пресных водоёмах...', details: 'К этому семейству относятся красноухие черепахи и расписные черепахи.' },
+  { id: 4, title: 'Трёхкоготные черепахи', latin: 'Trionychidae', info: 'Мягкий кожистый панцирь...', details: 'Трёхкоготные черепахи имеют мягкий панцирь и длинную шею.' },
+]
+
+let currentModalIndex = 0
+
+function showModal(index) {
+  currentModalIndex = index
+  const data = speciesData[index]
+  const modalTitle = document.getElementById('speciesModalTitle')
+  const modalBody = document.getElementById('speciesModalBody')
+
+  modalTitle.textContent = data.title
+  modalBody.innerHTML = `
+    <p><em>${data.latin}</em></p>
+    <p>${data.details}</p>
+    <p>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="popover" data-bs-content="${data.info}">
+        Подробнее о признаках
+      </button>
+    </p>
+  `
+
+  modalBody.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => {
+    new bootstrap.Popover(el)
+  })
+
+  const modalEl = document.getElementById('speciesModal')
+  const modal = bootstrap.Modal.getOrCreateInstance(modalEl)
+  modal.show()
+}
+
+document.querySelectorAll('.open-modal-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const index = parseInt(btn.dataset.index, 10)
+    showModal(index)
+  })
+})
+
+document.addEventListener('keydown', (e) => {
+  const modalEl = document.getElementById('speciesModal')
+  if (!modalEl.classList.contains('show')) return
+
+  if (e.key === 'ArrowRight') {
+    e.preventDefault()
+    showModal((currentModalIndex + 1) % speciesData.length)
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault()
+    showModal((currentModalIndex - 1 + speciesData.length) % speciesData.length)
+  }
+})
+
+const loadBtn = document.getElementById('loadBtn')
+const toastEl = document.getElementById('loadToast')
+const toast = new bootstrap.Toast(toastEl, { delay: 3000 })
+
+loadBtn.addEventListener('click', () => {
+  toast.show()
+})

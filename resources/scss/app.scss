@@ -1,0 +1,82 @@
+@import '~bootstrap/scss/bootstrap';
+$ash-grey:        #cad2c5;
+$muted-teal:      #84a98c;
+$deep-teal:       #52796f;
+$dark-slate-grey: #354f52;
+$charcoal-blue:   #2f3e46;
+
+$bg-page:    #d9ead3;
+$color-light: #ffffff;
+
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+  xxxl: 1800px
+);
+
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px,
+  xxxl: 1700px
+);
+
+@import "bootstrap/scss/bootstrap";
+
+body {
+  background-color: $bg-page;
+  color: $charcoal-blue;
+}
+
+$card-palette: $ash-grey, $muted-teal, $deep-teal, $dark-slate-grey, $charcoal-blue;
+
+@for $i from 1 through 5 {
+  $bg: nth($card-palette, $i);
+  $text: if(lightness($bg) > 50%, $charcoal-blue, $color-light);
+
+  .species-card-#{$i} {
+    background-color: $bg;
+    color: $text;
+    transition: transform 0.3s ease;
+
+    .card-title, .card-subtitle, .card-text {
+      color: $text;
+    }
+
+    .badge-type {
+      background-color: if($text == $color-light, $muted-teal, $deep-teal);
+      color: $color-light;
+    }
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+  }
+}
+
+.toast-loading-icon {
+  animation: fa-spin 2s linear infinite;
+}
+
+.turtle-card {
+    background-color: #f4f9f2; 
+    border: 1px solid #cad2c5;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+    }
+}
+
+.turtle-card .card-title,
+.turtle-card .card-subtitle,
+.turtle-card .card-text {
+    color: #2f3e46;
+}
