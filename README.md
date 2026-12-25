@@ -30,3 +30,4 @@
 - SQLite (совместимо с MySQL / PostgreSQL)
 - Laravel Breeze (Blade)
 - Vite / NPM
+<!-- добавлено 5 файлов для лабораторной №4 -->

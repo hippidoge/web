@@ -58,3 +58,5 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+// добавлено 5 файлов для лабораторной №4
